@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Manrope, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import Header from "../components/Header";
+import Footer from "../components/Footer";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -35,7 +37,11 @@ export default function RootLayout({
           <div className="absolute top-[55%] left-[15%] w-64 h-64 rounded-full bg-ugle-green/30 blur-[60px]" />
           <div className="absolute top-[80%] right-[5%] w-96 h-96 rounded-full bg-ugle-green/20 blur-[80px]" />
         </div>
-        {children}
+        <Header />
+        <main className="flex-1 flex flex-col items-center">
+          {children}
+        </main>
+        <Footer />
       </body>
     </html>
   );

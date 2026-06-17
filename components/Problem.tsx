@@ -9,7 +9,7 @@ if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-const Card = ({ num, icon: Icon, title, desc }: { num: number, icon: any, title: string, desc: string }) => {
+const Card = ({ num, icon: Icon, title, desc }: { num: number; icon: any; title: string; desc: string }) => {
   return (
     <div className="problem-card-anim group relative w-full h-full min-h-[320px] rounded-2xl border border-ugle-light overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-500">
       
@@ -19,8 +19,8 @@ const Card = ({ num, icon: Icon, title, desc }: { num: number, icon: any, title:
         <div className="w-12 h-12 mt-4 rounded-xl bg-white border border-ugle-light shadow-sm flex items-center justify-center mb-8">
           <Icon className="w-6 h-6 text-ugle-slate" />
         </div>
-        <h3 className="text-xl font-bold text-ugle-slate mb-4">{title}</h3>
-        <p className="text-ugle-gray leading-relaxed">{desc}</p>
+        <h3 className="text-xl md:text-2xl font-bold text-ugle-slate mb-4">{title}</h3>
+        <p className="text-sm md:text-base text-ugle-gray leading-relaxed">{desc}</p>
       </div>
 
       {/* Hover Clip-Path Layer (Green/Dark Theme) */}
@@ -30,8 +30,8 @@ const Card = ({ num, icon: Icon, title, desc }: { num: number, icon: any, title:
         <div className="w-12 h-12 mt-4 rounded-xl bg-white/20 border border-white/30 backdrop-blur-sm shadow-sm flex items-center justify-center mb-8">
           <Icon className="w-6 h-6 text-white" />
         </div>
-        <h3 className="text-xl font-bold text-white mb-4">{title}</h3>
-        <p className="text-white/95 leading-relaxed font-medium">{desc}</p>
+        <h3 className="text-xl md:text-2xl font-bold text-white mb-4">{title}</h3>
+        <p className="text-sm md:text-base text-white/95 leading-relaxed font-medium">{desc}</p>
       </div>
 
     </div>
@@ -61,9 +61,9 @@ export default function Problem() {
   }, []);
 
   return (
-    <section className="w-full max-w-6xl mx-auto mt-24 pt-24 border-t border-ugle-light/60 px-6 md:px-12" ref={sectionRef}>
-      <div className="flex flex-col items-center text-center mb-20">
-        <h2 className="text-4xl md:text-5xl font-bold text-ugle-slate mb-6 tracking-tight">The problem</h2>
+    <section className="w-full max-w-7xl mx-auto mt-16 pt-16 border-t border-ugle-light/60 px-6 md:px-12" ref={sectionRef}>
+      <div className="flex flex-col items-start text-left mb-12">
+        <h2 className="text-4xl md:text-5xl font-bold text-ugle-slate mb-4 tracking-tight">The problem</h2>
         <p className="text-lg md:text-xl text-ugle-gray max-w-2xl leading-relaxed">
           Why existing media workflows are fundamentally broken.
         </p>

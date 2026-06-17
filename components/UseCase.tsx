@@ -1,13 +1,6 @@
 "use client";
 
-import { useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
-
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger, useGSAP);
-}
+import { useState } from "react";
 
 const useCases = [
   {
@@ -30,92 +23,59 @@ const useCases = [
 ];
 
 export default function UseCase() {
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  // useGSAP replaces useEffect and automatically handles cleanup
-  useGSAP(
-    () => {
-      // matchMedia still handles our responsive logic
-      let mm = gsap.matchMedia();
-
-      mm.add("(min-width: 768px)", () => {
-        function activate(index: number) {
-          gsap.to(".use-case-nav", {
-            color: "#6B6D7A",
-            opacity: 0.3,
-            x: 0,
-            duration: 0.4,
-            ease: "power2.out",
-            overwrite: "auto",
-          });
-
-          gsap.to(`#nav-${index}`, {
-            color: "#75C043",
-            opacity: 1,
-            x: 20,
-            duration: 0.4,
-            ease: "power2.out",
-            overwrite: "auto",
-          });
-        }
-
-        useCases.forEach((_, index) => {
-          ScrollTrigger.create({
-            trigger: `#card-${index}`,
-            start: "top center",
-            end: "bottom center",
-            onEnter: () => activate(index),
-            onEnterBack: () => activate(index),
-          });
-        });
-
-        activate(0);
-      });
-    },
-    { scope: containerRef },
-  ); // We pass the ref here to scope all selectors automatically
+  const [activeIndex, setActiveIndex] = useState(0);
 
   return (
-    <section
-      className="w-full max-w-6xl mx-auto mt-16 pt-24 border-t border-ugle-light/60 pb-32 px-6 md:px-12"
-      ref={containerRef}
-    >
+    <section className="w-full max-w-7xl mx-auto mt-12 pt-16 border-t border-ugle-light/60 pb-16 px-6 md:px-12 mb-12">
+      <h2 className="text-4xl md:text-5xl font-bold text-ugle-slate tracking-tight mb-12">
+        Who it's for
+      </h2>
       <div className="flex flex-col md:flex-row gap-16 md:gap-32 relative items-start">
-        {/* Left Column - Sticky Nav */}
-        <div className="hidden md:block w-full md:w-1/3 md:sticky top-40 z-10">
-          <h2 className="text-sm font-mono text-ugle-gray uppercase tracking-widest font-bold mb-12">
+        {/* Left Column - Tab Navigation */}
+        <div className="w-full md:w-1/3 z-10">
+          {/* <div className="text-sm font-mono text-ugle-gray uppercase tracking-widest font-bold mb-8">
             Who it's for
-          </h2>
+          </div> */}
 
-          <div className="relative flex flex-col gap-10 border-l-[3px] border-ugle-light/50 pl-8">
-            {useCases.map((uc, index) => (
-              <div
-                key={uc.id}
-                id={`nav-${index}`}
-                className="use-case-nav text-2xl md:text-3xl font-bold text-ugle-gray opacity-30 origin-left"
-              >
-                {uc.who}
-              </div>
-            ))}
+          <div className="relative flex flex-col gap-6 md:gap-10 border-l-[3px] border-ugle-light/50 pl-6 md:pl-8">
+            {useCases.map((uc, index) => {
+              const isActive = index === activeIndex;
+              return (
+                <button
+                  key={uc.id}
+                  onClick={() => setActiveIndex(index)}
+                  className={`text-left text-xl md:text-2xl font-bold transition-all duration-300 origin-left ${
+                    isActive
+                      ? "text-ugle-green opacity-100 translate-x-2 md:translate-x-4"
+                      : "text-ugle-gray opacity-40 hover:opacity-70"
+                  }`}
+                >
+                  {uc.who}
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* Right Column - Scrolling Content */}
-        <div className="w-full md:w-2/3 flex flex-col pb-12 md:pb-[20vh]">
-          {useCases.map((uc, index) => (
-            <div
-              key={uc.id}
-              id={`card-${index}`}
-              className="flex flex-col justify-center min-h-[50vh] py-16 md:py-24"
-            >
-              <div className="md:hidden text-ugle-green font-bold text-xl mb-4">
-                {uc.who}
+        {/* Right Column - Tab Content */}
+        <div className="w-full md:w-2/3 relative min-h-[150px] flex items-center">
+          {useCases.map((uc, index) => {
+            const isActive = index === activeIndex;
+            return (
+              <div
+                key={uc.id}
+                className={`transition-all duration-500 absolute top-0 left-0 w-full ${
+                  isActive
+                    ? "opacity-100 translate-y-0 pointer-events-auto relative"
+                    : "opacity-0 translate-y-4 pointer-events-none absolute"
+                }`}
+              >
+                <p className="text-2xl md:text-3xl text-ugle-slate leading-[1.3] font-semibold tracking-tight">
+                  {uc.workflow}
+                </p>
               </div>
-              <p className="text-4xl md:text-5xl text-ugle-slate leading-[1.3] font-semibold tracking-tight">
-                {uc.workflow}
-              </p>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
